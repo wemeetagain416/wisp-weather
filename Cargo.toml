@@ -1,0 +1,23 @@
+[package]
+name = "wisp-weather"
+version = "0.2.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[features]
+# Asks a server on this PC instead of Open-Meteo, for trying things out.
+rehearsal = []
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wisp-plugin-api = { git = "https://github.com/SumirSeth/wisp.git", rev = "450043b3372efcdc22b79a3369782d52bf81c780" }
+wisp-plugin-pipe = { git = "https://github.com/SumirSeth/wisp-plugins.git", rev = "bd0cb68ae9f3619cd12d87f8b560c63df76a8cc9" }
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Globalization", "Win32_Networking_WinHttp", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_System_Threading", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
