@@ -1,0 +1,57 @@
+id = "weather@wemeetagain416"
+version = "0.2.0"
+api = "0.1"
+name = "Weather"
+description = "The temperature now, and when rain or snow is coming."
+icon = "icon.png"
+extension = "dock-section"
+executable = "wisp-weather.exe"
+
+[[section]]
+id = "main"
+name = "Weather"
+
+[launcher]
+name = "Weather"
+keyword = "weather"
+
+[[setting]]
+key = "city"
+label = "City (or type weather in the launcher)"
+type = "text"
+default = ""
+max-length = 80
+
+[[setting]]
+key = "units"
+label = "Temperature"
+type = "choice"
+default = "auto"
+choices = [{ value = "auto", label = "What the city uses" }, { value = "c", label = "Celsius" }, { value = "f", label = "Fahrenheit" }]
+
+[[setting]]
+key = "dock"
+label = "Dock"
+type = "choice"
+default = "card"
+choices = [{ value = "card", label = "Temperature and what's coming" }, { value = "small", label = "Temperature only" }]
+
+[[setting]]
+key = "icons"
+label = "Icons"
+type = "choice"
+default = "color"
+choices = [{ value = "color", label = "Color" }, { value = "outline", label = "Outline" }, { value = "solid", label = "Solid" }, { value = "pixel", label = "Pixel art" }]
+
+[[setting]]
+key = "service"
+label = "Forecast from"
+type = "choice"
+default = "best"
+choices = [{ value = "best", label = "Best mix (Open-Meteo)" }, { value = "canada", label = "Environment Canada model (Open-Meteo)" }, { value = "usa", label = "US NOAA model (Open-Meteo)" }, { value = "europe", label = "European ECMWF model (Open-Meteo)" }, { value = "weatherapi", label = "WeatherAPI.com (needs a free key)" }, { value = "pirate", label = "Pirate Weather (needs a free key)" }]
+
+[[setting]]
+key = "key"
+label = "API key, if the service needs one"
+type = "secret"
+default = ""
